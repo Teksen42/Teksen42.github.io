@@ -31,7 +31,7 @@
     q_h: 'How often is the right file at the top?',
     q_p: '45 questions were locked away while the search was made. Each dot is one of them.',
     q_1: 'File names only', q_2: 'Stifinder alone', q_3: 'Stifinder with Claude',
-    of1: '1 of 45', of2: '35 of 45', of3: '43 of 45',
+    of1: '1 of 45', of2: '35 of 45', of3: '42 of 45',
     q_n: 'The files and questions are made up and written by Claude, so expect lower numbers on a real computer. <a href="https://github.com/Teksen42/stifinder/tree/main/evals/blind">See the measurement</a>',
     s_h: 'Your files stay yours.',
     s1_h: 'Nothing is deleted for good', s1_p: 'And no file is overwritten. The recycle bin is as far as it goes, and only when you ask.',
@@ -42,7 +42,7 @@
     e2: 'Download the ZIP file and extract it.',
     e3: 'Double-click <code>Installer.cmd</code>.',
     zip: 'Download ZIP',
-    e_n: 'For Windows 11. It is free, and it does not need administrator rights. The program is in Danish.',
+    e_n: 'For Windows 11. It is free, and it does not need administrator rights. It starts in Danish, and you can switch to English under Settings.',
     f1: 'Idea and choices by <a href="/">Yasir Lokman Teksen</a>. Built with Claude Code in C#, .NET 10, WPF and SQLite.',
     guide: 'Guide in Danish'
   };
