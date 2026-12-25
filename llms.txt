@@ -2,7 +2,7 @@
 
 > Software student at Aalborg University Copenhagen (BSc in Engineering, Software), on 3rd semester. Interested in software development, testing, data, IT support, cybersecurity, and AI and automation.
 
-This is his portfolio. The site is in English and Danish. It shows three projects, other study projects, his work at Bilka, the student job as Service Desk Analyst at Netcompany that he starts in January 2027, his skills and ten certificates from 2026.
+This is his portfolio. The site is in English and Danish. It shows four projects, other study projects, his work at Bilka, the student job as Service Desk Analyst at Netcompany that he starts in January 2027, his skills and ten certificates from 2026.
 
 ## Portfolio
 
@@ -13,7 +13,7 @@ This is his portfolio. The site is in English and Danish. It shows three project
 - [Kvixa](https://teksen42.github.io/#kvixa): Self-service kiosks and online ordering, used every day at a restaurant in Greve.
 - [Nabolys](https://teksen42.github.io/#nabolys): A preparedness app that gets a family, and soon the neighbours, ready for the first three days of a crisis.
 - [Weft](https://teksen42.github.io/#weft): One plan for work, study and training that rearranges itself when something moves.
-- [Stifinder](https://github.com/Teksen42/stifinder): A file explorer for Windows in C# that finds files from a question in plain Danish.
+- [Stifinder](https://teksen42.github.io/stifinder/): A free Windows program in C# that finds files from a question in plain Danish and tidies up folders. The code is on [GitHub](https://github.com/Teksen42/stifinder).
 
 ## Contact
 

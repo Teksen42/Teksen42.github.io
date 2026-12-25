@@ -84,11 +84,6 @@
     kv_note: 'Et lille eksempel på flowet, kodet til den her side. Det følger de samme trin som Kvixa, og intet bliver sendt nogen steder.',
     h_proj: 'Andre projekter',
     yr_now: 'Efterår 2026',
-    f_sf: '96 %',
-    fl_sf: 'af testspørgsmålene gav den rigtige fil først',
-    cd_sf: 'En stifinder til Windows, som man kan spørge på almindeligt dansk. Den finder lejekontrakten, også når filen hedder Scan_0042.pdf.',
-    st_sf: 'Eget projekt, december 2026',
-    sf_p: 'Et program til min egen computer. Det søger i navne, mapper og teksten inde i PDF, Word og andre filer, og det kan spørge Claude om det bedste svar, hvis man slår det til. Det rydder op i en rodet mappe med en plan, man selv godkender først og kan fortryde. Et højreklik åbner en mappe i VS Code, IntelliJ eller Claude Code. Jeg bestemte, hvad det skulle kunne, og fik det bygget med Claude Code. Søgningen er målt på opdigtede filer: Af 45 spørgsmål, der var låst til det sidste, kom den rigtige fil først i 96 % med Claude og 78 % uden.',
     c2_h: 'Koordineringssystem',
     c2_role: '3. semesterprojekt, i gang',
     c2_p: 'Et system for 2 koordinatorer og 43 studenterformidlere, bygget af en gruppe på syv. Jeg byggede backend-fundamentet i Java og Spring Boot og koblede det sammen med React-frontenden. Jeg lavede ansøgning til events og accept og afslag, hvor hver beslutning sker i én transaktion med rækkelåse, så to koordinatorer ikke kan give den samme sidste plads væk. En test med to tråde tjekker det. Jeg satte også den Ubuntu-server op, som vi fik fra AAU, med nginx foran, backenden som systemd-service og PostgreSQL, og automatiserede vores deployment.',
@@ -189,6 +184,7 @@
     x_short: 'Selvbetjeningskiosker og online bestilling, brugt hver dag på en restaurant i Greve.',
     n_short: 'En beredskabsapp, der gør familien og snart naboerne klar til de første tre døgn af en krise.',
     w_short: 'Én plan for arbejde, studie og træning, der lægger sig om, når noget flytter sig.',
+    sf_short: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk, også når du har glemt navnet.',
     sk1: 'Apps og web',
     sk2: 'Data og databaser',
     sk3: 'Servere, cloud og Git',
@@ -241,7 +237,8 @@
     'Weft: the plan for today with lectures, a shift, training and protected time': 'Weft: dagens plan med forelæsninger, en vagt, træning og beskyttet tid',
     'Weft: a chat where the user writes they are called in for a shift, and Weft moves the run': 'Weft: en chat, hvor brugeren skriver, at de er kaldt ind på vagt, og Weft flytter løbeturen',
     'Weft: the plan before and after, with what changes': 'Weft: planen før og efter, med det, der ændres',
-    'Weft: a week view with a shift and a lecture side by side': 'Weft: en uge med en vagt og en forelæsning side om side'
+    'Weft: a week view with a shift and a lecture side by side': 'Weft: en uge med en vagt og en forelæsning side om side',
+    'Stifinder: the question is about a contract, and the answer is a PDF with another name, with its text shown beside it': 'Stifinder: spørgsmålet handler om en kontrakt, og svaret er en PDF med et andet navn, hvor teksten vises ved siden af'
   };
   function langAttrs(l) {
     [['aria-label', 'enAria'], ['alt', 'enAlt']].forEach(([a, k]) =>
