@@ -185,6 +185,20 @@
     n_short: 'En beredskabsapp, der gør familien og snart naboerne klar til de første tre døgn af en krise.',
     w_short: 'Én plan for arbejde, studie og træning, der lægger sig om, når noget flytter sig.',
     sf_short: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk, også når du har glemt navnet.',
+    k_sf: 'Program til Windows, eget projekt',
+    sf_lede: 'Man spørger Stifinder om en fil, som man ville spørge et menneske. Den leder i navne, mapper og teksten inde i filerne. Jeg bestemte, hvad den skulle kunne, og fik den bygget med Claude Code.',
+    cap_sf1: 'Stifinders hjemmeside, hvor man kan prøve syv søgninger',
+    f_s1_h: 'Spørg med dine egne ord',
+    f_s1_p: 'Den klarer synonymer, stavefejl, datoer og steder. Hvis intet passer, siger den det.',
+    f_s2_h: 'Læser det, der står indeni',
+    f_s2_p: 'PDF, Word, PowerPoint, Excel, kode og teksten på billeder.',
+    f_s3_h: 'Rydder op efter en plan',
+    f_s3_p: 'Du godkender planen, før en fil bliver flyttet, og du kan fortryde bagefter.',
+    f_s4_h: 'Åbner dine projekter',
+    f_s4_p: 'Et højreklik åbner en mappe i VS Code, IntelliJ eller Claude Code.',
+    cap_sf2: 'Planen for en rodet mappe. Der sker intet, før du trykker på knappen',
+    cap_sf3: 'Et højreklik på en projektmappe',
+    sf_go: 'Åbn hjemmesiden',
     sk1: 'Apps og web',
     sk2: 'Data og databaser',
     sk3: 'Servere, cloud og Git',
@@ -238,7 +252,10 @@
     'Weft: a chat where the user writes they are called in for a shift, and Weft moves the run': 'Weft: en chat, hvor brugeren skriver, at de er kaldt ind på vagt, og Weft flytter løbeturen',
     'Weft: the plan before and after, with what changes': 'Weft: planen før og efter, med det, der ændres',
     'Weft: a week view with a shift and a lecture side by side': 'Weft: en uge med en vagt og en forelæsning side om side',
-    'Stifinder: the question is about a contract, and the answer is a PDF with another name, with its text shown beside it': 'Stifinder: spørgsmålet handler om en kontrakt, og svaret er en PDF med et andet navn, hvor teksten vises ved siden af'
+    'Stifinder: the question is about a contract, and the answer is a PDF with another name': 'Stifinder: spørgsmålet handler om en kontrakt, og svaret er en PDF med et andet navn',
+    'Stifinder: a plan for a messy Downloads folder, sorted by study, job and money': 'Stifinder: en plan for en rodet mappe med overførsler, delt efter studie, job og økonomi',
+    'Stifinder: the right-click menu on a project folder, with VS Code, IntelliJ and Claude Code': 'Stifinder: højrekliksmenuen på en projektmappe med VS Code, IntelliJ og Claude Code',
+    'The Stifinder website, with a search field you can try': 'Stifinders hjemmeside med et søgefelt, man kan prøve',
   };
   function langAttrs(l) {
     [['aria-label', 'enAria'], ['alt', 'enAlt']].forEach(([a, k]) =>
