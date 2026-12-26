@@ -184,7 +184,7 @@
     x_short: 'Selvbetjeningskiosker og online bestilling, brugt hver dag på en restaurant i Greve.',
     n_short: 'En beredskabsapp, der gør familien og snart naboerne klar til de første tre døgn af en krise.',
     w_short: 'Én plan for arbejde, studie og træning, der lægger sig om, når noget flytter sig.',
-    sf_short: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk, også når du har glemt navnet.',
+    sf_short: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk eller engelsk, også når du har glemt navnet.',
     k_sf: 'Program til Windows, eget projekt',
     sf_lede: 'Man spørger Stifinder om en fil, som man ville spørge et menneske. Den leder i navne, mapper og teksten inde i filerne. Jeg bestemte, hvad den skulle kunne, og fik den bygget med Claude Code.',
     cap_sf1: 'Stifinders hjemmeside, hvor man kan prøve syv søgninger',
@@ -267,6 +267,16 @@
       }));
   }
 
+  /* the pictures of Stifinder show the program in the language of the page: sf-en-menu.webp and sf-da-menu.webp */
+  function langPictures(l) {
+    document.querySelectorAll('img[src*="/sf-"], img[data-src*="/sf-"]').forEach(img =>
+      ['data-srcset', 'data-src', 'srcset', 'src'].forEach(a => {
+        const now = img.getAttribute(a);
+        const then = now?.replace(/\/sf-(en|da)-/g, `/sf-${l}-`);
+        if (then !== undefined && then !== now) img.setAttribute(a, then);
+      }));
+  }
+
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach(el => {
     EN[el.dataset.i18n] = EN[el.dataset.i18n] ?? el.innerHTML;
@@ -282,6 +292,7 @@
       if (v !== undefined) el.innerHTML = v;
     });
     langAttrs(l);
+    langPictures(l);
     document.querySelectorAll('#l-en,#l2-en').forEach(e => e.classList.toggle('on', l === 'en'));
     document.querySelectorAll('#l-da,#l2-da').forEach(e => e.classList.toggle('on', l === 'da'));
     document.dispatchEvent(new CustomEvent('langchange'));

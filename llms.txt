@@ -13,7 +13,7 @@ This is his portfolio. The site is in English and Danish. It shows four projects
 - [Kvixa](https://teksen42.github.io/#kvixa): Self-service kiosks and online ordering, used every day at a restaurant in Greve.
 - [Nabolys](https://teksen42.github.io/#nabolys): A preparedness app that gets a family, and soon the neighbours, ready for the first three days of a crisis.
 - [Weft](https://teksen42.github.io/#weft): One plan for work, study and training that rearranges itself when something moves.
-- [Stifinder](https://teksen42.github.io/stifinder/): A free Windows program in C# that finds files from a question in plain Danish and tidies up folders. The code is on [GitHub](https://github.com/Teksen42/stifinder).
+- [Stifinder](https://teksen42.github.io/stifinder/): A free Windows program in C# that finds files from a question in plain English or Danish and tidies up folders. The code is on [GitHub](https://github.com/Teksen42/stifinder).
 
 ## Contact
 

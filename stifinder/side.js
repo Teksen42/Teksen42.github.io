@@ -9,27 +9,21 @@
 
   /* ---------- language: Danish is in the page, English is here ---------- */
   const EN = {
-    title: 'Stifinder: ask for a file in plain Danish',
+    title: 'Stifinder: ask for a file in plain words',
     skip: 'Skip to content',
+    top: '170.86 m',
     h1: 'Find the file, even when you forgot its name.',
-    lede: 'Stifinder is a Windows program that understands plain Danish. Write what you are looking for, and it searches names, folders and the text inside.',
+    lede: 'Stifinder is a Windows program that understands plain questions. Write what you are looking for, and it searches names, folders and the text inside.',
     get: 'Get it for Windows',
     code: 'See the code',
     next: 'Next',
-    n1: 'The number is in a photo of a receipt.', w1: 'Asked for “the frame number on my bike”. The file is just called IMG_2870.jpg.',
-    n2: 'Two of the words are misspelled.', w2: 'Asked for “contract with salon krolle”. It finds the contract with Salon Krølle anyway.',
-    n3: 'The manual is called SMV68_da.pdf.', w3: 'Asked “the dishwasher says e15”. Only the text inside gives it away.',
-    n4: 'Pjuske is a cat.', w4: 'Asked for “vaccine for the cat”. That Pjuske is a cat is only written inside the file.',
-    n5: 'Size and type in one question.', w5: 'Asked for “videos over 1 GB”. Only one takes up that much.',
-    n6: 'The file is called overslag_nov.pdf.', w6: 'Asked “when is the wisdom tooth coming out”. The tooth is only mentioned in the text.',
-    n7: 'There are none.', w7: 'Asked for “pictures from New York”. It says so instead of guessing.',
     real: 'Real answers from the program, without AI. The people and their files are made up.',
     t_h: 'A messy Downloads folder? Get a plan first.',
     t_p: 'Stifinder suggests where each file should go. Untick what you disagree with, and press the button. Undo puts the moved files back.',
     m_h: 'Open the folder where you work.',
     m_p: 'Right-click a folder and open it in VS Code, IntelliJ or Claude Code. It also works from the menu in Windows’ own File Explorer.',
     q_h: 'How often is the right file at the top?',
-    q_p: '45 questions were locked away while the search was made. Each dot is one of them.',
+    q_p: '45 questions, most of them in Danish, were locked away while the search was made. Each dot is one of them.',
     q_1: 'File names only', q_2: 'Stifinder alone', q_3: 'Stifinder with Claude',
     of1: '1 of 45', of2: '35 of 45', of3: '42 of 45',
     q_n: 'The files and questions are made up and written by Claude, so expect lower numbers on a real computer. <a href="https://github.com/Teksen42/stifinder/tree/main/evals/blind">See the measurement</a>',
@@ -43,8 +37,7 @@
     e3: 'Double-click <code>Installer.cmd</code>.',
     zip: 'Download ZIP',
     e_n: 'For Windows 11. It is free, and it does not need administrator rights. It starts in Danish, and you can switch to English under Settings.',
-    f1: 'Idea and choices by <a href="/">Yasir Lokman Teksen</a>. Built with Claude Code in C#, .NET 10, WPF and SQLite.',
-    guide: 'Guide in Danish'
+    f1: 'Idea and choices by <a href="/">Yasir Lokman Teksen</a>. Built with Claude Code in C#, .NET 10, WPF and SQLite.'
   };
   const DA = { title: document.title };
   $$('[data-t]').forEach((el) => { DA[el.dataset.t] = el.innerHTML; });
@@ -58,6 +51,8 @@
     const button = $('#lang');
     button.textContent = to === 'en' ? 'Dansk' : 'English';
     button.lang = to === 'en' ? 'da' : 'en';
+    asked.lang = to;
+    ask(now); // the same question in the other language
     $('#theme').setAttribute('aria-label', to === 'en' ? 'Switch between light and dark' : 'Skift mellem lys og mørk');
     layTrail();
   };
@@ -65,11 +60,12 @@
   /* ---------- the recorded answers ---------- */
   const box = $('.try');
   const asked = $('.asked');
-  const asks = $$('.asks button');
-  const answers = $$('.answer');
+  const ways = {};
+  for (const to of ['da', 'en']) ways[to] = { row: $('.asks.only-' + to), asks: $$(`.asks.only-${to} button`), answers: $$(`.answers.only-${to} .answer`) };
   let now = 0;
   let timer = 0;
   const ask = (i, slowly) => {
+    const { asks, answers } = ways[lang];
     now = (i + asks.length) % asks.length;
     clearTimeout(timer);
     const words = asks[now].textContent;
@@ -85,10 +81,10 @@
     };
     type();
   };
-  asks.forEach((b, i) => b.addEventListener('click', () => ask(i, true)));
+  for (const way of Object.values(ways)) way.asks.forEach((b, i) => b.addEventListener('click', () => ask(i, true)));
   $('.field').addEventListener('click', () => {
     ask(now + 1, true);
-    const row = $('.asks');
+    const { row, asks } = ways[lang];
     row.scrollTo({ left: asks[now].offsetLeft - row.offsetLeft - 14, behavior: still ? 'auto' : 'smooth' });
   });
 
