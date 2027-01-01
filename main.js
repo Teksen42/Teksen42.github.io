@@ -13,14 +13,12 @@
     nav_skills: 'Kompetencer',
     nav_certs: 'Certifikater',
     nav_contact: 'Kontakt',
-    td_lede: 'Jeg hedder Yasir og læser software på 3. semester på Aalborg Universitet i København. Lige nu bygger jeg beredskabsappen <strong>Nabolys</strong>. Jeg arbejder også på <strong>Weft</strong> og var med til at lave <strong>Kvixa</strong>. Ved siden af studiet er jeg lukkeansvarlig i Bilka, og mit mål er en kandidat i cybersikkerhed.',
     td_jump: 'Se projekterne',
     meta_loc: 'Ishøj, Storkøbenhavn',
     meta_mail: 'E-mail',
     claim: 'Jeg bygger software <span class="ph" data-proof="users">sammen med dem, der skal bruge den</span>, <span class="ph" data-proof="test">tester den, til den virker</span>, og <span class="ph" data-proof="explain">forklarer den, så de forstår den</span>.',
     n1: '2. semesterprojekt, topkarakteren på 7-trinsskalaen',
     n2: 'Certifikater gennemført i 2026, fra Codecademy, Aalborg Universitet og IDA',
-    n3: 'År i Bilka, nu lukkeansvarlig og med til at oplære nye kolleger',
     k_nabolys: 'Beredskabsapp under udvikling, eget projekt',
     n_lede: 'Nabolys hjælper familien og naboerne med at være klar til de første tre døgn af en krise. Det er mit eget projekt, og appen er på vej til Android og iPhone.',
     n_tags: 'C#/.NET 10 · Azure SQL · Entra ID · Bicep · GitHub Actions · React Native · Kotlin · Swift',
@@ -109,10 +107,10 @@
     j3_p: 'Betjente kunder ved kassen og genstartede Dankort-terminalen ved fejl, så kunderne hurtigt kunne betale igen.',
     j2_h: 'Sælger, elektronik',
     j2_p: 'Rådgav kunder om computere, telefoner og TV, hjalp med basal fejlfinding og henviste dem til servicecenteret, når det var nødvendigt. Brugte SAP til vareopslag og lagerstatus.',
-    j1_end: 'jan. 2027',
+    j1_end: 'dec. 2026',
     j1_h: 'Lukkeansvarlig og sælger, elektronik',
     j1_p: 'Har lukkeansvar og er med til at oplære nye kolleger i produkter, arbejdsgange og kundeservice. Deltid ved siden af studiet.',
-    j4_s: 'Netcompany, starter i januar 2027',
+    j4_s: 'Netcompany, fra januar 2027',
     h_skills: 'Hvad jeg arbejder med',
     s1_h: 'Sprog',
     s2_h: 'Web og backend',
@@ -177,29 +175,15 @@
     f_c1: '9',
     fl_c1: 'tabeller, normaliseret til 3NF',
     more: 'Læs mere',
-    hero_role: 'Softwarestuderende på Aalborg Universitet i København, på 3. semester.',
+    hero_role: 'Softwarestuderende på Aalborg Universitet i København og Service Desk Analyst i Netcompany.',
     n1s: 'i karakter for AAU CPH Events, mit 2. semesterprojekt',
     n2s: 'certifikater i 2026',
     n3s: 'automatiske tests i min app Nabolys',
     x_short: 'Selvbetjeningskiosker og online bestilling, brugt hver dag på en restaurant i Greve.',
     n_short: 'En beredskabsapp, der gør familien og snart naboerne klar til de første tre døgn af en krise.',
     w_short: 'Én plan for arbejde, studie og træning, der lægger sig om, når noget flytter sig.',
-    sf_short: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk eller engelsk, også når du har glemt navnet.',
-    k_sf: 'Program til Windows, eget projekt',
-    sf_lede: 'Man spørger Stifinder om en fil, som man ville spørge et menneske. Den leder i navne, mapper og teksten inde i filerne. Jeg bestemte, hvad den skulle kunne, og fik den bygget med Claude Code.',
-    cap_sf1: 'Stifinders hjemmeside, hvor man kan prøve syv søgninger',
-    f_s1_h: 'Spørg med dine egne ord',
-    f_s1_p: 'Den klarer synonymer, stavefejl, datoer og steder. Hvis intet passer, siger den det.',
-    f_s2_h: 'Læser det, der står indeni',
-    f_s2_p: 'PDF, Word, PowerPoint, Excel, kode og teksten på billeder.',
-    f_s3_h: 'Rydder op efter en plan',
-    f_s3_p: 'Du godkender planen, før en fil bliver flyttet, og du kan fortryde bagefter.',
-    f_s4_h: 'Åbner dine projekter',
-    f_s4_p: 'Et højreklik åbner en mappe i VS Code, IntelliJ eller Claude Code.',
-    cap_sf2: 'Planen for en rodet mappe. Der sker intet, før du trykker på knappen',
-    cap_sf3: 'Et højreklik på en projektmappe',
     sf_go: 'Åbn hjemmesiden',
-    sw_short: 'En simuleret drone, der selv leder efter en savnet i skoven. Du kan afspille en hel flyvning i browseren.',
+    sw_short: 'En simuleret drone, der selv leder efter en savnet i skoven. På 76 ture fandt den 80 af 81 mennesker.',
     k_sw: 'Drone i en simulator, eget projekt',
     sw_lede: 'Dronen flyver over en simuleret skov med et almindeligt kamera og leder efter en savnet. Den vender tilbage til det, den har fundet, kigger igen længere nede, melder stedet og lander.',
     cap_sw1: 'Seekwings hjemmeside, hvor man kan afspille en hel flyvning',
@@ -211,8 +195,20 @@
     f_d3_p: 'Den flyver rundt om hvert fund længere nede, før den siger ja eller nej.',
     f_d4_h: 'Fandt 80 af 81',
     f_d4_p: 'På 76 ture over nye simulerede skove, med én falsk alarm. Den landede hver gang.',
-    cap_sw2: 'Ét billede af stedet. Bladene er i vejen',
-    cap_sw3: '64 billeder af samme sted lagt sammen',
+    cap_sw2: 'Dronen måler trætoppene ud fra sine egne billeder, så den ved, hvor lavt den kan flyve',
+    lv_h: 'Træk bladene væk',
+    lv_p: 'Dronen flyver rundt om hvert fund, så bladene dækker noget nyt i hvert billede, mens mennesket ligger stille. Når billederne bliver lagt oven på hinanden, forsvinder det meste af træet.',
+    lv_n: 'Billedet hjælper den, der skal vurdere fundet. Dronen selv bestemmer ud fra de enkelte billeder.',
+    lp_ev: 'Åbent hus på campus',
+    as_h: 'Det svarede 94 studerende',
+    as_1: 'ville have én kalender til alle events',
+    as_2: 'hørte om events fra andre',
+    as_3: 'syntes, informationen var let at finde',
+    fl_st: 'testspørgsmål, hvor den rigtige fil kom først',
+    cd_st: 'Et program til Windows, der finder dine filer ud fra et spørgsmål på almindeligt dansk eller engelsk.',
+    st_own: 'Eget projekt',
+    st_p: 'Man spørger Stifinder om en fil, som man ville spørge et menneske. Den leder i navne, mapper og teksten inde i filerne, også på billeder, og den siger til, hvis intet passer. Den kan også rydde op i en rodet mappe. Du godkender planen, før en fil bliver flyttet, og du kan fortryde bagefter. Jeg bestemte, hvad den skulle kunne, og fik den bygget med Claude Code.',
+    st_web: 'Hjemmeside',
     sk1: 'Apps og web',
     sk2: 'Data og databaser',
     sk3: 'Servere, cloud og Git',
@@ -268,14 +264,13 @@
     'Weft: a chat where the user writes they are called in for a shift, and Weft moves the run': 'Weft: en chat, hvor brugeren skriver, at de er kaldt ind på vagt, og Weft flytter løbeturen',
     'Weft: the plan before and after, with what changes': 'Weft: planen før og efter, med det, der ændres',
     'Weft: a week view with a shift and a lecture side by side': 'Weft: en uge med en vagt og en forelæsning side om side',
-    'Stifinder: the question is about a contract, and the answer is a PDF with another name': 'Stifinder: spørgsmålet handler om en kontrakt, og svaret er en PDF med et andet navn',
-    'Stifinder: a plan for a messy Downloads folder, sorted by study, job and money': 'Stifinder: en plan for en rodet mappe med overførsler, delt efter studie, job og økonomi',
-    'Stifinder: the right-click menu on a project folder, with VS Code, IntelliJ and Claude Code': 'Stifinder: højrekliksmenuen på en projektmappe med VS Code, IntelliJ og Claude Code',
-    'The Stifinder website, with a search field you can try': 'Stifinders hjemmeside med et søgefelt, man kan prøve',
-    'Seekwing: the drone\'s picture of the forest, with its own box around a person under the trees': 'Seekwing: dronens billede af skoven med dens eget felt om et menneske under træerne',
+    'Seekwing: the drone flies over a simulated forest, and its own box closes in on a person lying on the ground': 'Seekwing: dronen flyver over en simuleret skov, og dens eget felt kommer tættere på et menneske, der ligger på jorden',
+    'Seekwing: the drone takes off between the trees, flies over the forest, finds a person and lands again': 'Seekwing: dronen letter mellem træerne, flyver over skoven, finder et menneske og lander igen',
+    'Seekwing: coloured dots on the treetops, from blue for low to red for high': 'Seekwing: farvede prikker på trætoppene, fra blå for lavt til rød for højt',
+    'The same place in the forest, put together from more and more pictures, until a person in a blue jacket can be seen': 'Det samme sted i skoven, lagt sammen af flere og flere billeder, indtil man kan se et menneske i blå jakke',
+    'Number of pictures put together': 'Antal billeder lagt sammen',
+    'Pause the film': 'Sæt filmen på pause',
     'The Seekwing website, where a whole flight can be played': 'Seekwings hjemmeside, hvor man kan afspille en hel flyvning',
-    'Seekwing: one picture of the place, with leaves over the person': 'Seekwing: ét billede af stedet med blade over personen',
-    'Seekwing: 64 pictures of the same place put together, and the leaves are gone': 'Seekwing: 64 billeder af samme sted lagt sammen, så bladene er væk',
   };
   function langAttrs(l) {
     [['aria-label', 'enAria'], ['alt', 'enAlt']].forEach(([a, k]) =>
@@ -287,14 +282,12 @@
       }));
   }
 
-  /* some pictures show the program in the language of the page: sf-en-menu.webp and sf-da-menu.webp */
+  /* some pictures show the program in the language of the page: sw-en-site.webp and sw-da-site.webp */
   function langPictures(l) {
-    document.querySelectorAll('img:is([src*="/sf-"], [data-src*="/sf-"], [src*="/sw-"])').forEach(img =>
-      ['data-srcset', 'data-src', 'srcset', 'src'].forEach(a => {
-        const now = img.getAttribute(a);
-        const then = now?.replace(/\/(s[fw])-(en|da)-/g, `/$1-${l}-`);
-        if (then !== undefined && then !== now) img.setAttribute(a, then);
-      }));
+    document.querySelectorAll('img[src*="/sw-"]').forEach(img => {
+        const now = img.getAttribute('src'), then = now.replace(/\/sw-(en|da)-/, `/sw-${l}-`);
+        if (then !== now) img.setAttribute('src', then);
+      });
   }
 
   const EN = {};

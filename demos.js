@@ -256,6 +256,48 @@
   $('#plan-msg').textContent = '';
   reRender.push(() => { drawPlan(); $('#plan-msg').textContent = ''; });
 
+  /* ---------- Coordination system: two coordinators accept at the same moment, and there is one place left.
+     The real system locks the place in the database; here it is only the order of events. ---------- */
+  const NAMES = ['Anna', 'Emil'];
+  let first = -1, step = 0, lastTimer = 0; // step: 0 ready, 1 both pressed, 2 one has the place, 3 the other is told
+  function drawLast() {
+    $('#last-left').textContent = step < 2 ? say('1 plads tilbage', '1 place left') : say('Fyldt', 'Full');
+    $('#last-rows').innerHTML = NAMES.map((n, i) => {
+      const s = step === 0 ? '' : step === 1 || (step === 2 && i !== first) ? 'wait' : i === first ? 'yes' : 'no';
+      const word = { '': say('Klar', 'Ready'), wait: say('Venter', 'Waiting'), yes: say('Fik pladsen', 'Got the place'), no: say('Pladsen er væk', 'Place is gone') }[s];
+      return `<li><span><b>${say('Koordinator', 'Coordinator')} ${i + 1}</b>${say('godkender', 'accepts')} ${n}</span><i class="${s}">${word}</i></li>`;
+    }).join('');
+    $('#last-msg').textContent = step === 3
+      ? say('Den første låser pladsen. Den anden får besked om, at den er væk.', 'The first one locks the place. The other one is told that it is gone.')
+      : say('Hvad sker der, hvis de begge trykker i samme øjeblik?', 'What happens if they both press at the same moment?');
+    $('#last-go').textContent = step === 3 ? say('Prøv igen', 'Try again') : say('Tryk på begge', 'Press both');
+  }
+  $('#last-go').addEventListener('click', () => {
+    clearTimeout(lastTimer);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    first = Math.random() < 0.5 ? 0 : 1;
+    step = calm ? 3 : 1;
+    drawLast();
+    const on = () => { step += 1; drawLast(); if (step < 3) lastTimer = setTimeout(on, 700); };
+    if (!calm) lastTimer = setTimeout(on, 600);
+  });
+  drawLast();
+  reRender.push(drawLast);
+
+  /* ---------- Seekwing: the same place put together from 1 to 64 pictures ---------- */
+  const leaf = $('#leaves-r'), leafPics = $$('.leaves-pics img');
+  function drawLeaves() {
+    const k = Number(leaf.value), n = 2 ** k;
+    const text = n === 1 ? say('1 billede', '1 picture') : `${n} ${say('billeder lagt sammen', 'pictures put together')}`;
+    leafPics.forEach((img, i) => img.classList.toggle('on', i <= k));
+    leaf.style.setProperty('--v', k / 6);
+    leaf.setAttribute('aria-valuetext', text);
+    $('#leaves-n').textContent = text;
+  }
+  leaf.addEventListener('input', drawLeaves);
+  drawLeaves();
+  reRender.push(drawLeaves);
+
   /* ---------- Kvixa: kiosk, counter screen and TV, with the same steps as the real system.
      New > Received > Ready > Handed over. An order leaves both screens only when it is handed over. ---------- */
   const MENU = [

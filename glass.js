@@ -40,12 +40,31 @@
       img.removeAttribute('data-src');
       img.removeAttribute('data-srcset');
     });
+    $$('.showcase video[data-poster]').forEach((v) => { v.poster = v.dataset.poster; });
   };
   const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) loadLater(); }, { rootMargin: '50% 0px' });
   const stage = $('.showcase');
   if (stage) near.observe(stage);
   const afterLoad = () => setTimeout(loadLater, 1000);
   if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+
+  /* the short films play only while they are on the screen, and wait for the button when motion is turned down */
+  $$('.film').forEach((box) => {
+    const v = box.querySelector('video'), b = box.querySelector('.film-btn');
+    let held = still, seen = false;
+    const run = () => {
+      b.setAttribute('aria-pressed', String(held));
+      if (!seen || held) { v.pause(); return; }
+      if (!v.src) v.src = v.dataset.film;
+      v.play().catch((e) => { if (e.name === 'NotAllowedError') { held = true; b.setAttribute('aria-pressed', 'true'); } });
+    };
+    b.addEventListener('click', () => { held = !held; run(); });
+    new IntersectionObserver((es) => {
+      seen = es[es.length - 1].isIntersecting;
+      if (seen && !v.poster) v.poster = v.dataset.poster;
+      run();
+    }, { threshold: 0.15 }).observe(v);
+  });
 
   /* each sheet shows how far you have read */
   document.querySelectorAll('.sheet').forEach((d) => {
