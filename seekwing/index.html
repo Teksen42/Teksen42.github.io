@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zc/0utftTgzmMCMkP/CI0ZMfzXWgmXGU8JBGSrcyat0=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://teksen42.goatcounter.com; connect-src 'self' https://teksen42.goatcounter.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seekwing, en simuleret drone, der leder efter savnede i skoven</title>
+<meta name="description" content="Dronen gennemsøger selv en simuleret skov, flyver tilbage til det, den finder, og melder, hvor den savnede ligger. Se en hel flyvning i browseren.">
+<meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="canonical" href="https://teksen42.github.io/seekwing/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teksen42.github.io/seekwing/">
+<meta property="og:site_name" content="Seekwing">
+<meta property="og:title" content="Seekwing, en simuleret drone, der leder efter savnede i skoven">
+<meta property="og:description" content="Se en hel flyvning over en simuleret skov, fra start til den savnede er fundet.">
+<meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_DK">
+<meta property="og:image" content="https://teksen42.github.io/seekwing/delebillede.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Skoven set fra dronen med dens rute og et orange felt om den savnede">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){var d=document.documentElement,t=null,l=null,z='';try{t=localStorage.getItem('theme');l=localStorage.getItem('lang')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.classList.add('js');try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var da=(navigator.languages||[navigator.language||'']).join(',').toLowerCase().indexOf('da')>-1||z==='Europe/Copenhagen';if(l==='en'||(l!=='da'&&!da))d.classList.add('en-wait')})();</script>
+<style>
+@font-face { font-family: "Geist"; src: url("../assets/fonts/studio/geist-var.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+:root { color-scheme: light; --paper: #eef0f4; --sheet: #fbfcfd; --ink: #1d222a; --ink-2: #4d535d; --ink-3: #60656f; --accent: #a84915; --accent-hover: #94400f; --accent-ink: #ffffff; --line: #1d222a1f; --contour: #1d222a21; --contour-lit: #a84915; --glass: #ffffffa8; --shadow: 0 24px 60px -34px #1d222a73; --drone: #ffa35c; --mono: "Cascadia Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --ease: cubic-bezier(0.16, 1, 0.3, 1); --edge: max(20px, calc((100vw - 1120px) / 2)); --gap: clamp(120px, 15vw, 208px); }
+[data-theme="dark"] { color-scheme: dark; --paper: #16181e; --sheet: #1e2128; --ink: #e5e8ec; --ink-2: #b7bbc3; --ink-3: #9fa4ad; --accent: #fbb275; --accent-hover: #ffc592; --accent-ink: #1d1510; --line: #ffffff1f; --contour: #e5e8ec1c; --contour-lit: #fbb275; --glass: #d6e0ff14; --shadow: 0 30px 70px -30px #000000b3; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Geist", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.en-wait body { visibility: hidden; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+h1, h2 { font-weight: 500; letter-spacing: -0.032em; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem, 5vw, 4.4rem); }
+h2 { font-size: clamp(1.9rem, 3.5vw, 3rem); }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.24em; transition: text-decoration-color 160ms var(--ease); }
+a:hover { text-decoration-color: currentColor; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 20px; top: -80px; z-index: 20; padding: 10px 18px; border-radius: 10px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 14px; }
+.wrap { position: relative; z-index: 1; padding-inline: var(--edge); }
+.mono, output { font: 400 0.8125rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px var(--edge); }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+.brand svg > circle { fill: var(--accent); }
+.tools { display: flex; align-items: center; gap: 8px; }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass); color: var(--ink-2); font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: color 160ms var(--ease), border-color 160ms var(--ease); }
+.tool:hover { color: var(--ink); border-color: var(--ink-3); }
+.tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sun, [data-theme="dark"] .moon { display: none; }
+[data-theme="dark"] .sun { display: block; }
+.map { position: absolute; inset: 0 0 auto; height: 780px; z-index: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.end .map { -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 46%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 46%, transparent); }
+.map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .lit { opacity: 0; transition: opacity 260ms var(--ease); -webkit-mask-image: radial-gradient(circle 230px at var(--mx, 50%) var(--my, 30%), #000, transparent); mask-image: radial-gradient(circle 230px at var(--mx, 50%) var(--my, 30%), #000, transparent); }
+.map.near .lit { opacity: 0.9; }
+.quad { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.quad .eye { fill: currentColor; stroke: none; }
+.trail { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trail path { fill: none; stroke-linecap: round; }
+.ahead { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 0.1 9; opacity: 0.55; }
+.walked { stroke: var(--accent); stroke-width: 2.5; }
+.trail .halo { fill: var(--paper); }
+.trail use { color: var(--accent); }
+main { position: relative; }
+.hero .map { top: -84px; }
+.hero, .end { position: relative; }
+.hero { padding-top: clamp(28px, 5vh, 56px); }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 72px); align-items: end; }
+.lede { max-width: 58ch; color: var(--ink-2); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); font-weight: 500; text-decoration: none; transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease); }
+.btn:hover { border-color: var(--ink-3); }
+.btn:active { transform: scale(0.98); }
+.btn--main { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+.btn--main:hover { background: var(--accent-hover); border-color: transparent; }
+.replay { margin-top: clamp(32px, 5vh, 48px); scroll-margin-top: 16px; }
+.flight { display: grid; grid-template: "ground camera" auto "doing doing" auto "bar bar" auto / minmax(0, 3fr) minmax(0, 4fr); gap: 8px; padding: 8px; border-radius: 24px; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
+.ground, .camera { position: relative; overflow: hidden; border-radius: 17px; background: var(--paper); }
+.ground { grid-area: ground; aspect-ratio: 1; }
+.ground svg { display: block; width: 100%; height: 100%; }
+.ground path { fill: none; }
+.ground .ahead { stroke-width: 1; stroke-dasharray: 0.1 4; stroke-linecap: round; opacity: 0.8; }
+.ground .walked { stroke: var(--drone); stroke-width: 1.05; stroke-linejoin: round; }
+.ground .edge { fill: none; stroke: #ffffff; stroke-width: 0.6; }
+.ground .drone { color: #ffffff; }
+.find > * { transform: scale(0); transition: transform 420ms var(--ease); }
+.find .shade { fill: #14161b; stroke: none; }
+.find .maybe { fill: none; stroke: var(--drone); stroke-width: 1.6; }
+.find .no { stroke: #ffffff; stroke-width: 1.8; stroke-linecap: round; }
+.find .yes circle + circle { fill: var(--drone); }
+.find .yes path { stroke: #1d1510; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.find.open .maybe, .find.open .shade, .find.not .no, .find.not .shade, .find.person .yes { transform: none; }
+.camera { grid-area: camera; aspect-ratio: 4 / 3; background: #14161b; }
+.camera > img, .camera video, .camera canvas, .cut img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.camera canvas { cursor: pointer; }
+.find { cursor: pointer; outline: none; }
+.find:not(.open, .not, .person) { visibility: hidden; }
+.find .picked { fill: none; stroke: #ffffff; stroke-width: 1.4; }
+.find:focus-visible .picked, .find.shown .picked { transform: none; }
+@media (hover: hover) { .find:hover .picked { transform: none; } }
+.guess { position: absolute; left: 73.90%; top: 38.80%; width: 3.40%; height: 10.40%; border: 2px dashed var(--drone); }
+.guess span { white-space: nowrap; position: absolute; right: -2px; bottom: 100%; padding: 1px 6px 2px; background: var(--drone); color: #1d1510; font-size: 0.75rem; font-weight: 500; line-height: 1.35; }
+.begin { position: absolute; left: 50%; top: 58%; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 26px 0 22px; border: 0; border-radius: 18px; background: #fbfcfd; color: #1d222a; font-weight: 500; white-space: nowrap; cursor: pointer; transform: translate(-50%, -50%); transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
+.begin:hover { background: #ffffff; }
+.begin:active { transform: translate(-50%, -50%) scale(0.98); }
+.begin svg { width: 20px; height: 20px; fill: currentColor; }
+.begin:focus-visible, .cut:has(input:focus-visible) { outline: 3px solid var(--drone); outline-offset: -4px; }
+.begin:focus-visible { outline-offset: 3px; border-radius: 18px; }
+.cut { position: absolute; inset: 0; --at: 40%; border-radius: 17px; }
+.cut .clear { clip-path: inset(0 0 0 var(--at)); }
+.cut input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.cut i { position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; margin-left: -1px; background: #ffffff; pointer-events: none; }
+.cut i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%231d222a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m17 16-6 6 6 6M27 16l6 6-6 6'/%3E%3C/svg%3E"); transform: translate(-50%, -50%); }
+.cut span { position: absolute; bottom: 14px; padding: 4px 10px 5px; border-radius: 8px; background: #14161be0; color: #ffffff; font-size: 0.875rem; line-height: 1.4; pointer-events: none; }
+.cut .pick { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
+.pick button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: #14161be0; color: #ffffff; cursor: pointer; }
+.pick button:hover { background: #14161b; }
+.pick button:focus-visible { outline: 3px solid var(--drone); outline-offset: 2px; }
+.pick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cut span:first-of-type { left: 14px; }
+.cut span:last-of-type { right: 14px; }
+.doing { grid-area: doing; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 28px; padding: 10px 14px 0; }
+.doing p { min-height: 1.4em; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.012em; }
+.doing dl { display: flex; gap: 24px; margin: 0; color: var(--ink-3); }
+.doing dl div { display: flex; gap: 8px; }
+#fast { min-width: 5ch; min-height: 32px; margin: -6px 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: border-color 160ms var(--ease); }
+#fast:hover { border-color: var(--ink-3); }
+.doing dd { margin: 0; min-width: 4ch; color: var(--ink); text-align: right; }
+.doing div:last-child dd { min-width: 5ch; }
+.bar { grid-area: bar; display: flex; align-items: center; gap: 14px; padding: 0 14px 8px 6px; }
+.play { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 14px; background: none; cursor: pointer; transition: border-color 160ms var(--ease); }
+.play:hover { border-color: var(--ink-3); }
+.play svg { width: 18px; height: 18px; fill: currentColor; }
+.play .stop-it, .playing .play .go { display: none; }
+.playing .play .stop-it { display: block; }
+.line { position: relative; flex: 1; min-width: 0; }
+.line i { position: absolute; top: 31px; left: calc(11px + (100% - 22px) * var(--x)); width: 2px; height: 7px; margin-left: -1px; background: var(--ink-3); }
+.slide { display: block; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --track: linear-gradient(90deg, var(--ink) calc(11px + (100% - 22px) * var(--v, 0)), var(--line) 0) 50% / 100% 3px no-repeat; }
+.slide::-webkit-slider-runnable-track { height: 22px; background: var(--track); }
+.slide::-moz-range-track { height: 22px; background: var(--track); }
+.slide::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--under); }
+.slide::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--under); }
+.flight { --under: var(--sheet); }
+.bar output { flex: none; min-width: 13ch; color: var(--ink-3); text-align: right; }
+.bar output b { font-weight: 400; color: var(--ink); }
+.jumps { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 14px 0 0 -12px; list-style: none; }
+.jumps button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--ink-2); font-size: 0.9375rem; white-space: nowrap; cursor: pointer; transition: color 160ms var(--ease), background-color 160ms var(--ease); }
+.jumps button:hover { color: var(--ink); background: var(--glass); }
+.jumps [aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink-3); text-underline-offset: 0.36em; }
+.hint { margin-top: 10px; color: var(--ink-2); font-size: 0.9375rem; }
+.small { margin-top: 14px; max-width: 92ch; color: var(--ink-3); font-size: 0.875rem; }
+.stop { position: relative; padding-top: var(--gap); }
+.pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 36px clamp(32px, 5vw, 80px); align-items: center; }
+.pair--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.pair h2 { font-size: clamp(1.8rem, 2.75vw, 2.45rem); }
+.pair p, .half li p { margin-top: 18px; color: var(--ink-2); }
+.pair .small { color: var(--ink-3); }
+.leaves { --under: var(--paper); }
+.layers { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #14161b; box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.layers img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 320ms linear; }
+.layers .on { opacity: 1; }
+.leaves .slide { margin-top: 12px; }
+.counts { display: flex; justify-content: space-between; margin: -4px 0 0; list-style: none; color: var(--ink-3); }
+.counts li { width: 22px; text-align: center; white-space: nowrap; }
+.counts .on { color: var(--ink); }
+.looks { display: grid; grid-template-columns: 2.75rem repeat(3, minmax(0, 1fr)); gap: 8px; }
+.looks .mono { align-self: center; color: var(--ink-3); }
+.looks img { width: 100%; border-radius: 12px; }
+.looks p { grid-row: 3; margin: 6px 0 0; line-height: 1.4; }
+.looks p:nth-of-type(1) { grid-column: 2; }
+.looks p:nth-of-type(2) { grid-column: 3; }
+.looks p:nth-of-type(3) { grid-column: 4; }
+.looks b { display: block; font-weight: 500; color: var(--ink); }
+.looks p .mono { display: block; margin-top: 6px; }
+.rows { margin-top: clamp(32px, 5vw, 56px); }
+.row { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 6.5rem; gap: 6px 28px; align-items: center; padding: 17px 0; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row b { font-weight: 500; }
+.row .of { text-align: right; font-variant-numeric: tabular-nums; }
+.counts, .doing dl { font: 400 0.8125rem/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.dots { position: relative; width: calc(100% * var(--of) / 30); height: 18px; --r: clamp(3.1px, 0.48vw, 6px); color: var(--ink-3); background: radial-gradient(circle at center, transparent calc(var(--r) - 1.6px), currentColor calc(var(--r) - 1.1px) calc(var(--r) - 0.5px), transparent var(--r)) 0 50% / calc(100% / var(--of)) 18px; }
+.dots i { position: absolute; inset: 0; color: var(--accent); background: radial-gradient(circle at center, currentColor calc(var(--r) - 0.5px), transparent var(--r)) 0 50% / calc(100% / var(--of)) 18px; clip-path: inset(0 calc(100% - 100% * var(--n) / var(--of)) 0 0); transition: clip-path 1100ms steps(30); }
+.rows:not(.seen) .dots i { clip-path: inset(0 100% 0 0); }
+html:not(.js) .needs-js { display: none; }
+.stop > .wrap > .lede { margin-top: 20px; }
+.half { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px clamp(32px, 5vw, 80px); }
+.half h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.35; }
+.half li { list-style: none; padding: 22px 0; border-top: 1px solid var(--line); }
+.half li:last-child { border-bottom: 1px solid var(--line); }
+.half li p { margin-top: 6px; max-width: 62ch; }
+.end { padding-top: calc(var(--gap) + 96px); padding-bottom: 72px; }
+.end .wrap { display: grid; justify-items: center; text-align: center; }
+.peak { position: relative; display: grid; justify-items: center; gap: 30px; color: var(--ink-3); }
+.peak i { width: 1px; height: 1px; }
+.end h2 { margin-top: 20px; font-size: clamp(2.35rem, 5vw, 4.4rem); }
+.end .actions { justify-content: center; }
+.thanks { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 8px clamp(32px, 5vw, 80px); padding: 0 var(--edge) 56px; color: var(--ink-3); font-size: 0.875rem; }
+.thanks h2 { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; line-height: 1.6; color: var(--ink-2); }
+.thanks ul { list-style: none; }
+.thanks li + li { margin-top: 4px; }
+.foot { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px var(--edge) 40px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 0.875rem; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: -11px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 860px) {
+  body { font-size: 1rem; }
+  :root { --edge: 26px; }
+  .begin { top: 76%; }
+  .intro, .pair, .half, .thanks { grid-template-columns: minmax(0, 1fr); }
+  .pair--flip .looks { order: 2; }
+  .row { grid-template-columns: 1fr auto; }
+  .row .dots { grid-row: 2; grid-column: 1 / -1; }
+  .jumps { flex-wrap: nowrap; overflow-x: auto; margin-inline: -26px; padding-inline: 14px; scrollbar-width: none; }
+  .jumps::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 560px) {
+  .flight { grid-template: "camera camera" auto "ground doing" auto "bar bar" auto / minmax(0, 11fr) minmax(0, 9fr); margin-inline: -6px; }
+  .doing { flex-direction: column; justify-content: space-between; padding: 6px 4px 4px 8px; }
+  .doing p { font-size: 1.0625rem; line-height: 1.3; }
+  .doing dl { display: grid; gap: 2px; width: 100%; }
+  .doing dl div { justify-content: space-between; }
+  .bar { gap: 10px; padding: 0 6px 4px 0; }
+  .bar output { min-width: 0; }
+  .bar .whole { display: none; }
+  .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .looks > .mono { grid-column: 1 / -1; margin: 6px 0 -2px; }
+  .looks p:nth-of-type(n) { grid-area: auto; font-size: 0.9375rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://teksen42.github.io/seekwing/#code",
+  "name": "Seekwing",
+  "url": "https://teksen42.github.io/seekwing/",
+  "description": "En simuleret drone, der gennemsøger en skov efter en savnet med et almindeligt kamera og melder, hvor den savnede ligger.",
+  "codeRepository": "https://github.com/Teksen42/seekwing",
+  "programmingLanguage": ["C++", "Python", "TypeScript"],
+  "license": "https://github.com/Teksen42/seekwing/blob/main/LICENSE",
+  "image": "https://teksen42.github.io/seekwing/delebillede.jpg",
+  "author": { "@type": "Person", "@id": "https://teksen42.github.io/#person", "name": "Yasir Lokman Teksen", "url": "https://teksen42.github.io/" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#indhold" data-t="skip">Gå til indholdet</a>
+<header class="top">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m10 10 12 12M22 10 10 22"/><circle cx="7.5" cy="7.5" r="5"/><circle cx="24.5" cy="7.5" r="5"/><circle cx="7.5" cy="24.5" r="5"/><circle cx="24.5" cy="24.5" r="5"/></g><circle cx="16" cy="16" r="4.6"/></svg>Seekwing</a>
+  <div class="tools">
+    <button class="tool" type="button" id="lang" lang="en">English</button>
+    <button class="tool" type="button" id="theme" aria-label="Skift mellem lys og mørk"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button>
+  </div>
+</header>
+<main id="indhold">
+  <svg class="trail" aria-hidden="true"><defs><symbol id="quad" viewBox="-16 -16 32 32"><g class="quad"><path d="M-6-6 6 6M6-6-6 6"/><circle cx="-8.5" cy="-8.5" r="4.6"/><circle cx="8.5" cy="-8.5" r="4.6"/><circle cx="-8.5" cy="8.5" r="4.6"/><circle cx="8.5" cy="8.5" r="4.6"/><circle class="eye" r="3.4"/></g></symbol></defs><path class="ahead"/><path class="walked"/><g class="flyer"><circle class="halo" r="17"/><use href="#quad" x="-14" y="-14" width="28" height="28"/></g></svg>
+
+  <section class="hero">
+    <div class="map" data-top="0.84 0.24" data-at="0.86" aria-hidden="true"><canvas></canvas><canvas class="lit"></canvas></div>
+    <div class="wrap">
+      <div class="intro">
+        <h1 data-t="h1">Dronen finder selv den savnede under træerne.</h1>
+        <div>
+          <p class="lede" data-t="lede">Seekwing flyver i en simulator. Den gennemsøger en skov med et almindeligt kamera, vender tilbage og kigger igen på det, den har fundet, melder stedet og lander.</p>
+          <p class="actions"><a class="btn btn--main" id="watch" href="#flyvning" data-t="watch">Se den flyve</a><a class="btn" href="https://github.com/Teksen42/seekwing" data-t="code">Se koden</a></p>
+        </div>
+      </div>
+      <div class="replay" id="flyvning" data-side="left">
+        <div class="flight">
+          <figure class="ground">
+            <svg viewBox="-13 -213 226 226" role="img" aria-label="Kort over skoven med dronens rute">
+            <defs><mask id="searched" maskUnits="userSpaceOnUse" x="-13" y="-213" width="226" height="226"><path class="swath" stroke="#fff" stroke-width="37.4" d="M2 14L0 0 1.8 .1 2 -199 2.2 -199.6 29.1 -200 30 -.4 57.6 -.3 58 -199.6 85.5 -200 86 -.4 113.1 .1 114 -199.5 141.5 -199.8 142 -.5 168.3 0 169.6 -.1 170 -199.5 197.5 -199.9 198 -.6 198 14"/><rect class="sight" fill="#fff"/></mask></defs>
+            <path class="ahead" d="M0 0H2V-200H30V0H58V-200H86V0H114V-200H142V0H170V-200H198V0"/>
+            <image x="-13" y="-213" width="226" height="226" mask="url(#searched)"/>
+            <path class="walked" d="M0 0 1.8 .1 2 -199 2.2 -199.6 29.1 -200 30 -.4 57.6 -.3 58 -199.6 85.5 -200 86 -.4 113.1 .1 114 -199.5 141.5 -199.8 142 -.5 168.3 0 169.6 -.1 170 -199.5 197.5 -199.9 198 -.6 185 -.6 20.6 -20.7 19.8 -20.9 19.7 -32.3 8.4 -32.7 7 -17.7 7.8 -20.4 7.8 -25.6"/>
+            <rect class="edge sight" x="-4.17" y="-34.69" width="24.01" height="18.01"/>
+            <g class="find open" data-find="0" role="button" tabindex="0" transform="translate(14.15 -0.05)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="2" role="button" tabindex="0" transform="translate(30.35 -125.35)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="3" role="button" tabindex="0" transform="translate(181.85 -39.25)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="4" role="button" tabindex="0" transform="translate(187.75 -83.65)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="5" role="button" tabindex="0" transform="translate(38.15 -108.35)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="6" role="button" tabindex="0" transform="translate(42.85 -136.55)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="7" role="button" tabindex="0" transform="translate(154.15 -136.05)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <g class="find open" data-find="1" role="button" tabindex="0" transform="translate(13.85 -26.75)"><circle class="shade" r="6.4"/><circle class="maybe" r="4.6"/><path class="no" d="M-3-3 3 3M3-3-3 3"/><g class="yes"><circle class="shade" r="8.6"/><circle r="6.8"/><path d="m-3 .3 2.2 2.3L3.2-2.4"/></g><circle class="picked" r="8.4"/></g>
+            <use class="drone" href="#quad" x="-7.5" y="-7.5" width="15" height="15" transform="translate(7.8 -25.6)"/>
+            </svg>
+          </figure>
+          <figure class="camera">
+            <img src="billeder/start.webp" width="800" height="600" alt="Skoven set lodret ned fra dronen" data-alt="start">
+            <p class="guess"><span data-t="guess">Måske et menneske</span></p>
+            <video hidden muted playsinline preload="none" src="tur/tur.mp4" aria-hidden="true" tabindex="-1"></video>
+            <canvas hidden role="img" aria-label="Det, dronens kamera ser"></canvas>
+            <div class="cut" hidden><img class="one" alt="" width="640" height="480"><img class="clear" alt="" width="640" height="480"><i></i><span data-t="one">Ét billede</span><span class="all">64 billeder lagt sammen</span><input type="range" min="0" max="100" value="40" aria-label="Skift mellem ét billede og alle billederne lagt sammen"><div class="pick"><button type="button" data-to="-1" aria-label="Forrige fund"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" data-to="1" aria-label="Næste fund"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button><button type="button" data-to="0" aria-label="Luk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div></div>
+            <button class="begin" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8A1 1 0 0 0 4 2.2z"/></svg><span data-t="begin">Afspil flyvningen</span></button>
+          </figure>
+          <div class="doing">
+            <p role="status">Kigger igen fra 25 meter</p>
+            <dl><div><dt data-t="high">Højde</dt><dd id="high">25 m</dd></div><div><dt data-t="fast">Tempo</dt><dd><button id="fast" type="button">4×</button></dd></div></dl>
+          </div>
+          <div class="bar">
+            <button class="play" type="button" aria-label="Afspil"><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8A1 1 0 0 0 4 2.2z"/></svg><svg class="stop-it" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 2h4.2v16H3.5zM12.3 2h4.2v16h-4.2z"/></svg></button>
+            <div class="line"><i style="--x:.020"></i><i style="--x:.023"></i><i style="--x:.080"></i><i style="--x:.083"></i><i style="--x:.136"></i><i style="--x:.295"></i><i style="--x:.302"></i><i style="--x:.311"></i><input class="slide" type="range" min="11.2" max="1440.6" step="0.1" value="628.0" aria-label="Tid i flyvningen"></div>
+            <output><b>10:16</b><span class="whole"> / 23:49</span></output>
+          </div>
+        </div>
+        <ul class="jumps">
+          <li><button type="button" data-from="11.2" data-t="j1">Start</button></li>
+          <li><button type="button" data-from="32.5" data-t="j2">Første fund</button></li>
+          <li><button type="button" data-from="536" data-t="j3">Flyver tilbage</button></li>
+          <li><button type="button" data-from="623.3" data-t="j4">Et menneske</button></li>
+          <li><button type="button" data-from="1122.8" data-t="j5">En sort klapstol</button></li>
+          <li><button type="button" data-from="1356.8" data-t="j6">Hjem igen</button></li>
+        </ul>
+        <p class="hint" data-t="hint">Tryk på et fund på kortet for at se stedet på ét billede og på alle billederne lagt sammen.</p>
+        <p class="small" data-t="note">En optaget flyvning over simuleret skov nummer 3083. Kortet er sat sammen af dronens egne billeder, og felterne er de steder, den selv har markeret. Turen vises hurtigere, end den var, billederne er gjort lysere, og der er regnet billeder ind imellem, så den kører jævnt. Det lysegule er uden for den simulerede skov. Hele turen fylder cirka 39 MB og hentes, mens den afspilles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop">
+    <div class="wrap pair" data-side="right">
+      <div>
+        <h2 data-t="l_h">Dronen flytter sig. Mennesket ligger stille.</h2>
+        <p data-t="l_p">Dronen flyver rundt om stedet, så bladene dækker noget nyt i hvert billede. Når billederne bliver lagt oven på hinanden, beholder programmet den farve, som de fleste er enige om. Så forsvinder det meste af træet.</p>
+        <p class="small" data-t="l_n">Det er stedet fra flyvningen ovenfor. Billedet hjælper den, der skal vurdere fundet. Dronen selv bestemmer ud fra de enkelte billeder.</p>
+      </div>
+      <figure class="leaves">
+        <div class="layers" role="img" aria-label="Det samme sted i skoven, lagt sammen af flere og flere billeder, indtil der ligger et menneske i blå jakke">
+          <img src="billeder/lag-1.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-2.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-4.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-8.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-16.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-32.webp" width="640" height="480" loading="lazy" alt=""><img class="on" src="billeder/lag-64.webp" width="640" height="480" loading="lazy" alt="">
+        </div>
+        <input class="slide" id="layer" type="range" min="0" max="6" step="1" value="6" style="--v:1" aria-label="Antal billeder lagt sammen" aria-valuetext="64 billeder">
+        <ul class="counts" aria-hidden="true"><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>32</li><li class="on">64</li></ul>
+        <p class="small" data-t="l_c">Træk for at vælge, hvor mange billeder der er lagt sammen. Hvert trin beholder de forrige og lægger nye til.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="stop">
+    <div class="wrap pair pair--flip" data-side="left">
+      <figure class="looks">
+        <span class="mono">40 m</span>
+        <img src="billeder/fund-1-40.webp" width="400" height="400" loading="lazy" alt="Gule pletter bag en gren" data-alt="f1a">
+        <img src="billeder/fund-2-40.webp" width="400" height="400" loading="lazy" alt="Noget brunt og blåt mellem bladene" data-alt="f2a">
+        <img src="billeder/fund-3-40.webp" width="400" height="400" loading="lazy" alt="Et par røde pletter mellem bladene" data-alt="f3a">
+        <span class="mono">25 m</span>
+        <img src="billeder/fund-1-25.webp" width="400" height="400" loading="lazy" alt="Grene over en gul busk" data-alt="f1b">
+        <img src="billeder/fund-2-25.webp" width="400" height="400" loading="lazy" alt="En rygsæk under et træ" data-alt="f2b">
+        <img src="billeder/fund-3-25.webp" width="400" height="400" loading="lazy" alt="Et menneske i rød jakke på skovbunden" data-alt="f3b">
+        <p><b data-t="f1">Nej, en busk</b><span class="mono" data-t="s1">først 0,66, så 0,03</span></p>
+        <p><b data-t="f2">Nej, en rygsæk</b><span class="mono" data-t="s2">først 0,70, så 0,15</span></p>
+        <p><b data-t="f3">Ja, et menneske</b><span class="mono" data-t="s3">først 0,76, så 0,67</span></p>
+      </figure>
+      <div>
+        <h2 data-t="k_h">Den kigger to gange.</h2>
+        <p data-t="k_p">Fra 40 meter kan en rygsæk under et træ ligne et menneske. Derfor flyver dronen tilbage til hvert fund, går længere ned og kigger fra alle sider, før den siger ja eller nej.</p>
+        <p class="small" data-t="k_n">Tre fund i simuleret skov nummer 2520. Tallene viser, hvor sikker detektoren var på, at det var et menneske, fra 0 til 1. Det andet er gennemsnittet af 80 til 90 billeder. Alle billeder er gjort lysere.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stop needs-js">
+    <div class="wrap" data-side="right">
+      <h2 data-t="r_h"><span data-n="found"></span> af <span data-n="of"></span> savnede blev fundet i simulatoren.</h2>
+      <p class="lede" data-t="r_p">Dronen fløj <span data-n="flights"></span> ture over <span data-n="forests"></span> simulerede skove, den aldrig havde set før. Hver prik er et menneske. Den åbne ring er den eneste, den ikke fandt.</p>
+      <div class="rows">
+        <div class="row"><b data-t="r_1">Ligger ned</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_2">Tre savnede på samme tur</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_3">Vind på 8 m/s</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_4">En fjerdedel af lyset</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_5">Træer på op til 30 m</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_6">Rygsækken lige ved siden af</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_7">Står op</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+        <div class="row"><b data-t="r_8">Går rundt</b><div class="dots" aria-hidden="true"><i></i></div><span class="of"></span></div>
+      </div>
+      <p class="small" data-t="r_n">Fundet vil sige, at dronen meldte et sted inden for 3 meter af personen. <a href="https://github.com/Teksen42/seekwing/blob/main/docs/results/flights-over-the-forest.md">Se målingen</a></p>
+    </div>
+  </section>
+
+  <section class="stop">
+    <div class="wrap half" data-side="left">
+      <h2 data-t="m_h">Sådan er den lavet.</h2>
+      <ul>
+        <li><h3 data-t="m1_h">C++ flyver den</h3><p data-t="m1_p">Programmet lægger ruten og sender den til PX4, som styrer dronen i simulatoren Gazebo.</p></li>
+        <li><h3 data-t="m2_h">Python leder efter mennesker</h3><p data-t="m2_p">Jeg har trænet en detektor videre på <span data-n="trained">tusindvis af</span> billeder af simulerede skove og rigtige dronefotos. Den ser på hvert billede, mens dronen flyver.</p></li>
+        <li><h3 data-t="m3_h">TypeScript og React viser det</h3><p data-t="m3_p">Jordstationen har kortet, kameraet og en liste med fund. Den kan følge en tur i luften eller afspille den bagefter.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="map" data-top="0.5 0.3" data-at="0.5" aria-hidden="true"><canvas></canvas><canvas class="lit"></canvas></div>
+    <div class="wrap">
+      <p class="peak mono" aria-hidden="true"><i></i><span data-t="down">Landet, 0 m</span></p>
+      <h2 data-t="e_h">Se filmen, eller læs koden.</h2>
+      <p class="actions"><a class="btn btn--main" href="https://github.com/Teksen42/seekwing/raw/main/docs/pictures/film.mp4" data-t="film">Hent filmen</a><a class="btn" href="https://github.com/Teksen42/seekwing" data-t="code">Se koden</a></p>
+      <p class="small" data-t="e_n">Filmen varer et minut, har lyd og fylder 39 MB.</p>
+    </div>
+  </section>
+</main>
+<section class="thanks">
+  <h2 data-t="t_h">Arbejde af andre</h2>
+  <ul>
+    <li data-t="t1">Detektoren bygger på <a href="https://github.com/roboflow/rf-detr">RF-DETR Nano</a>, Apache&#8209;2.0.</li>
+    <li data-t="t2">Fotos til træning og test er fra <a href="https://zenodo.org/records/24034563">SARD</a> af Sasa Sambolek og Marina Ivasic-Kos, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. De bliver ikke vist her.</li>
+    <li data-t="t3">Metoderne er også målt på <a href="https://zenodo.org/records/5680949">fotos af en rigtig skov</a> af Nathan, Kurmi, Schedl og Bimber, <a href="https://creativecommons.org/licenses/by/3.0/at/">CC BY 3.0 AT</a>.</li>
+    <li data-t="t4">Træerne er fra OpenRobotics, CC0. Dronen er x500 fra PX4, BSD-3. Stemmen i filmen er fra <a href="https://elevenlabs.io">ElevenLabs</a>.</li>
+  </ul>
+</section>
+<footer class="foot">
+  <span data-t="foot">Lavet af <a href="/">Yasir Lokman Teksen</a>.</span>
+  <nav><a href="https://github.com/Teksen42/seekwing">GitHub</a><a href="/">teksen42.github.io</a></nav>
+</footer>
+<script src="side.js?v=1" defer></script>
+</body>
+</html>

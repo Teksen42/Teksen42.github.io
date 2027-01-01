@@ -199,6 +199,20 @@
     cap_sf2: 'Planen for en rodet mappe. Der sker intet, før du trykker på knappen',
     cap_sf3: 'Et højreklik på en projektmappe',
     sf_go: 'Åbn hjemmesiden',
+    sw_short: 'En simuleret drone, der selv leder efter en savnet i skoven. Du kan afspille en hel flyvning i browseren.',
+    k_sw: 'Drone i en simulator, eget projekt',
+    sw_lede: 'Dronen flyver over en simuleret skov med et almindeligt kamera og leder efter en savnet. Den vender tilbage til det, den har fundet, kigger igen længere nede, melder stedet og lander.',
+    cap_sw1: 'Seekwings hjemmeside, hvor man kan afspille en hel flyvning',
+    f_d1_h: 'Flyver selv',
+    f_d1_p: 'Et program i C++ lægger ruten, flyver den og bringer dronen hjem.',
+    f_d2_h: 'Trænet til at se mennesker',
+    f_d2_p: 'Jeg har trænet en detektor på simulerede skove og rigtige dronefotos.',
+    f_d3_h: 'Kigger to gange',
+    f_d3_p: 'Den flyver rundt om hvert fund længere nede, før den siger ja eller nej.',
+    f_d4_h: 'Fløjet 210 gange',
+    f_d4_p: 'Hver tur var over en ny simuleret skov. De rå resultater ligger ved koden.',
+    cap_sw2: 'Ét billede af stedet. Bladene er i vejen',
+    cap_sw3: '62 billeder af samme sted lagt sammen',
     sk1: 'Apps og web',
     sk2: 'Data og databaser',
     sk3: 'Servere, cloud og Git',
@@ -256,6 +270,10 @@
     'Stifinder: a plan for a messy Downloads folder, sorted by study, job and money': 'Stifinder: en plan for en rodet mappe med overførsler, delt efter studie, job og økonomi',
     'Stifinder: the right-click menu on a project folder, with VS Code, IntelliJ and Claude Code': 'Stifinder: højrekliksmenuen på en projektmappe med VS Code, IntelliJ og Claude Code',
     'The Stifinder website, with a search field you can try': 'Stifinders hjemmeside med et søgefelt, man kan prøve',
+    'Seekwing: the drone\'s picture of the forest, with its own box around a person under the trees': 'Seekwing: dronens billede af skoven med dens eget felt om et menneske under træerne',
+    'The Seekwing website, where a whole flight can be played': 'Seekwings hjemmeside, hvor man kan afspille en hel flyvning',
+    'Seekwing: one picture of the place, with leaves over the person': 'Seekwing: ét billede af stedet med blade over personen',
+    'Seekwing: 62 pictures of the same place put together, and the leaves are gone': 'Seekwing: 62 billeder af samme sted lagt sammen, så bladene er væk',
   };
   function langAttrs(l) {
     [['aria-label', 'enAria'], ['alt', 'enAlt']].forEach(([a, k]) =>
@@ -267,12 +285,12 @@
       }));
   }
 
-  /* the pictures of Stifinder show the program in the language of the page: sf-en-menu.webp and sf-da-menu.webp */
+  /* some pictures show the program in the language of the page: sf-en-menu.webp and sf-da-menu.webp */
   function langPictures(l) {
-    document.querySelectorAll('img[src*="/sf-"], img[data-src*="/sf-"]').forEach(img =>
+    document.querySelectorAll('img:is([src*="/sf-"], [data-src*="/sf-"], [src*="/sw-"])').forEach(img =>
       ['data-srcset', 'data-src', 'srcset', 'src'].forEach(a => {
         const now = img.getAttribute(a);
-        const then = now?.replace(/\/sf-(en|da)-/g, `/sf-${l}-`);
+        const then = now?.replace(/\/(s[fw])-(en|da)-/g, `/$1-${l}-`);
         if (then !== undefined && then !== now) img.setAttribute(a, then);
       }));
   }
