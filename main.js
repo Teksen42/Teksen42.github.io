@@ -212,7 +212,7 @@
     f_d4_h: 'Fløjet 210 gange',
     f_d4_p: 'Hver tur var over en ny simuleret skov. De rå resultater ligger ved koden.',
     cap_sw2: 'Ét billede af stedet. Bladene er i vejen',
-    cap_sw3: '62 billeder af samme sted lagt sammen',
+    cap_sw3: '64 billeder af samme sted lagt sammen',
     sk1: 'Apps og web',
     sk2: 'Data og databaser',
     sk3: 'Servere, cloud og Git',
@@ -273,7 +273,7 @@
     'Seekwing: the drone\'s picture of the forest, with its own box around a person under the trees': 'Seekwing: dronens billede af skoven med dens eget felt om et menneske under træerne',
     'The Seekwing website, where a whole flight can be played': 'Seekwings hjemmeside, hvor man kan afspille en hel flyvning',
     'Seekwing: one picture of the place, with leaves over the person': 'Seekwing: ét billede af stedet med blade over personen',
-    'Seekwing: 62 pictures of the same place put together, and the leaves are gone': 'Seekwing: 62 billeder af samme sted lagt sammen, så bladene er væk',
+    'Seekwing: 64 pictures of the same place put together, and the leaves are gone': 'Seekwing: 64 billeder af samme sted lagt sammen, så bladene er væk',
   };
   function langAttrs(l) {
     [['aria-label', 'enAria'], ['alt', 'enAlt']].forEach(([a, k]) =>
