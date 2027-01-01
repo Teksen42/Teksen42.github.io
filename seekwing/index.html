@@ -133,7 +133,8 @@ main { position: relative; }
 .doing p { min-height: 1.4em; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.012em; }
 .doing dl { display: flex; gap: 24px; margin: 0; color: var(--ink-3); }
 .doing dl div { display: flex; gap: 8px; }
-#fast { min-width: 5ch; min-height: 32px; margin: -6px 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: border-color 160ms var(--ease); }
+#fast { position: relative; min-width: 5ch; min-height: 32px; margin: -6px 0; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: border-color 160ms var(--ease); }
+#fast::after { content: ''; position: absolute; inset: -7px; }
 #fast:hover { border-color: var(--ink-3); }
 .doing dd { margin: 0; min-width: 4ch; color: var(--ink); text-align: right; }
 .doing div:last-child dd { min-width: 5ch; }
@@ -144,8 +145,8 @@ main { position: relative; }
 .play .stop-it, .playing .play .go { display: none; }
 .playing .play .stop-it { display: block; }
 .line { position: relative; flex: 1; min-width: 0; }
-.line i { position: absolute; top: 31px; left: calc(11px + (100% - 22px) * var(--x)); width: 2px; height: 7px; margin-left: -1px; background: var(--ink-3); }
-.slide { display: block; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --track: linear-gradient(90deg, var(--ink) calc(11px + (100% - 22px) * var(--v, 0)), var(--line) 0) 50% / 100% 3px no-repeat; }
+.line i { position: absolute; top: 16px; left: calc(11px + (100% - 22px) * var(--x)); width: 2px; height: 12px; margin-left: -1px; background: var(--ink-3); }
+.slide { position: relative; display: block; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --track: linear-gradient(90deg, var(--ink) calc(11px + (100% - 22px) * var(--v, 0)), var(--line) 0) 50% / 100% 3px no-repeat; }
 .slide::-webkit-slider-runnable-track { height: 22px; background: var(--track); }
 .slide::-moz-range-track { height: 22px; background: var(--track); }
 .slide::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--under); }
@@ -223,17 +224,30 @@ html:not(.js) .needs-js { display: none; }
   .jumps::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 560px) {
-  .flight { grid-template: "camera camera" auto "ground doing" auto "bar bar" auto / minmax(0, 11fr) minmax(0, 9fr); margin-inline: -6px; }
+  .flight { grid-template: "camera camera" auto "ground doing" auto "bar bar" auto / minmax(0, 11fr) minmax(0, 9fr); }
   .doing { flex-direction: column; justify-content: space-between; padding: 6px 4px 4px 8px; }
   .doing p { font-size: 1.0625rem; line-height: 1.3; }
-  .doing dl { display: grid; gap: 2px; width: 100%; }
-  .doing dl div { justify-content: space-between; }
+  .doing dl { display: grid; gap: 0; width: 100%; }
+  .doing dl div { align-items: center; justify-content: space-between; min-height: 34px; }
+  #fast { margin: 0; text-align: right; }
+  #high { padding-right: 11px; }
   .bar { gap: 10px; padding: 0 6px 4px 0; }
   .bar output { min-width: 0; }
   .bar .whole { display: none; }
   .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .looks > .mono { grid-column: 1 / -1; margin: 6px 0 -2px; }
   .looks p:nth-of-type(n) { grid-area: auto; font-size: 0.9375rem; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; padding-bottom: 32px; border-top: 0; }
+  .foot nav { order: -1; display: grid; margin: 0; }
+  .foot nav a { justify-content: space-between; min-height: 56px; border-top: 1px solid var(--line); color: var(--ink); font-size: 1rem; text-decoration: none; }
+  .foot nav a::after { content: ''; width: 8px; height: 8px; margin-right: 4px; border: solid var(--ink-3); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .foot > span { padding-top: 20px; border-top: 1px solid var(--line); }
+  .end p { text-wrap: balance; }
+}
+@media (max-width: 350px) {
+  .cut span { padding-inline: 7px; font-size: 0.75rem; }
+  .cut span:first-of-type { left: 8px; }
+  .cut span:last-of-type { right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -336,7 +350,7 @@ html:not(.js) .needs-js { display: none; }
       </div>
       <figure class="leaves">
         <div class="layers" role="img" aria-label="Det samme sted i skoven, lagt sammen af flere og flere billeder, indtil der ligger et menneske i blå jakke">
-          <img src="billeder/lag-1.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-2.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-4.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-8.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-16.webp" width="640" height="480" loading="lazy" alt=""><img src="billeder/lag-32.webp" width="640" height="480" loading="lazy" alt=""><img class="on" src="billeder/lag-64.webp" width="640" height="480" loading="lazy" alt="">
+          <img src="billeder/lag-1.webp" width="640" height="480" fetchpriority="low" alt=""><img src="billeder/lag-2.webp" width="640" height="480" fetchpriority="low" alt=""><img src="billeder/lag-4.webp" width="640" height="480" fetchpriority="low" alt=""><img src="billeder/lag-8.webp" width="640" height="480" fetchpriority="low" alt=""><img src="billeder/lag-16.webp" width="640" height="480" fetchpriority="low" alt=""><img src="billeder/lag-32.webp" width="640" height="480" fetchpriority="low" alt=""><img class="on" src="billeder/lag-64.webp" width="640" height="480" loading="lazy" alt="">
         </div>
         <input class="slide" id="layer" type="range" min="0" max="6" step="1" value="6" style="--v:1" aria-label="Antal billeder lagt sammen" aria-valuetext="64 billeder">
         <ul class="counts" aria-hidden="true"><li>1</li><li>2</li><li>4</li><li>8</li><li>16</li><li>32</li><li class="on">64</li></ul>
@@ -349,13 +363,13 @@ html:not(.js) .needs-js { display: none; }
     <div class="wrap pair pair--flip" data-side="left">
       <figure class="looks">
         <span class="mono">40 m</span>
-        <img src="billeder/fund-1-40.webp" width="400" height="400" loading="lazy" alt="Gule pletter bag en gren" data-alt="f1a">
-        <img src="billeder/fund-2-40.webp" width="400" height="400" loading="lazy" alt="Noget brunt og blåt mellem bladene" data-alt="f2a">
-        <img src="billeder/fund-3-40.webp" width="400" height="400" loading="lazy" alt="Et par røde pletter mellem bladene" data-alt="f3a">
+        <img src="billeder/fund-1-40.webp" width="400" height="400" fetchpriority="low" alt="Gule pletter bag en gren" data-alt="f1a">
+        <img src="billeder/fund-2-40.webp" width="400" height="400" fetchpriority="low" alt="Noget brunt og blåt mellem bladene" data-alt="f2a">
+        <img src="billeder/fund-3-40.webp" width="400" height="400" fetchpriority="low" alt="Et par røde pletter mellem bladene" data-alt="f3a">
         <span class="mono">25 m</span>
-        <img src="billeder/fund-1-25.webp" width="400" height="400" loading="lazy" alt="Grene over en gul busk" data-alt="f1b">
-        <img src="billeder/fund-2-25.webp" width="400" height="400" loading="lazy" alt="En rygsæk under et træ" data-alt="f2b">
-        <img src="billeder/fund-3-25.webp" width="400" height="400" loading="lazy" alt="Et menneske i rød jakke på skovbunden" data-alt="f3b">
+        <img src="billeder/fund-1-25.webp" width="400" height="400" fetchpriority="low" alt="Grene over en gul busk" data-alt="f1b">
+        <img src="billeder/fund-2-25.webp" width="400" height="400" fetchpriority="low" alt="En rygsæk under et træ" data-alt="f2b">
+        <img src="billeder/fund-3-25.webp" width="400" height="400" fetchpriority="low" alt="Et menneske i rød jakke på skovbunden" data-alt="f3b">
         <p><b data-t="f1">Nej, en busk</b><span class="mono" data-t="s1">først 0,66, så 0,03</span></p>
         <p><b data-t="f2">Nej, en rygsæk</b><span class="mono" data-t="s2">først 0,70, så 0,15</span></p>
         <p><b data-t="f3">Ja, et menneske</b><span class="mono" data-t="s3">først 0,76, så 0,67</span></p>
