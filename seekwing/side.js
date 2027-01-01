@@ -163,18 +163,14 @@
     return a.map((x, k) => (typeof x === 'number' ? x + (b[k] - x) * share : x));
   };
   const clock = (seconds) => { const s = Math.max(0, Math.floor(seconds)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  const line = (rows) => 'M' + rows.map(([, north, east]) => `${east} ${-north}`).join('L');
+  const line = (rows) => 'M' + rows.map(([, x, y]) => `${x} ${y}`).join('L');
+  // Only the part up to now is in the line. A whole line with the rest hidden behind a long dash shows its end too early on an iPhone.
+  const upTo = (rows, t) => line([...rows.slice(0, between(rows, t)[0] + 1), mix(rows, t)]);
 
   const load = () => {
     asking ??= fetch('tur/tur.json').then((answer) => { if (!answer.ok) throw new Error(answer.status); return answer.json(); }).then((data) => {
-      let far = 0;
-      data.path.forEach((p, i, all) => { if (i) far += Math.hypot(p[1] - all[i - 1][1], p[2] - all[i - 1][2]); p.push(far); }); // metres flown so far
-      data.searched = data.path.filter((p) => p[0] >= 32 && p[0] <= data.turned);
-      route.setAttribute('d', line(data.path)); swath.setAttribute('d', `M2 ${EDGE}` + line(data.searched).replace('M', 'L') + `L198 ${EDGE}`);
-      route.style.strokeDasharray = `${far} ${far}`;
-      data.before = data.searched[0][4] - EDGE - data.searched[0][1]; // metres flown before the first track
-      data.wide = data.searched.at(-1)[4] - data.before + EDGE;
-      swath.style.strokeDasharray = `${data.wide} ${data.wide}`;
+      data.flown = data.path.map(([t, north, east]) => [t, east, -north]); // as on the map: to the right, and down
+      data.searched = data.flown.filter(([t]) => t >= 32 && t <= data.turned);
       trip = data; failed = false;
     });
     asking.catch(() => { asking = null; });
@@ -210,10 +206,10 @@
   };
 
   const drawMap = (t) => {
-    const [, north, east, , flown] = mix(trip.path, t);
-    route.style.strokeDashoffset = trip.path.at(-1)[4] - flown;
-    swath.style.strokeDashoffset = t < trip.turned ? Math.min(trip.wide, trip.wide + trip.before - flown) : 0;
-    drone.setAttribute('transform', `translate(${east.toFixed(2)} ${(-north).toFixed(2)})`);
+    const [, x, y] = mix(trip.flown, t);
+    route.setAttribute('d', upTo(trip.flown, t));
+    swath.setAttribute('d', `M2 ${EDGE}` + upTo(trip.searched, t).replace('M', 'L') + (t < trip.turned ? '' : `L198 ${EDGE}`));
+    drone.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
     const [, n, e, wide] = mix(trip.pictures, t);
     for (const el of sights) {
       el.setAttribute('x', e - wide / 2); el.setAttribute('y', -n - wide * TALL / 2);
@@ -451,7 +447,7 @@
 
   /* ---------- the trail: flown in straight lines like a search, and it lands on the mark ---------- */
   const main = $('main'), trail = $('.trail'), ahead = $('.trail .ahead'), walked = $('.trail .walked'), flyer = $('.flyer');
-  let knots = [], length = 0;
+  let knots = [], bends = [], length = 0;
   const layTrail = () => {
     const w = main.clientWidth, from = main.getBoundingClientRect();
     const pad = parseFloat(getComputedStyle($('.wrap')).paddingLeft);
@@ -461,18 +457,21 @@
     stops.push({ x: mark.left - from.left, top: y, bottom: y });
     let { x, bottom } = stops[0], d = `M${x} ${stops[0].top}V${bottom}`, far = bottom - stops[0].top;
     knots = [[stops[0].top, 0], [bottom, far]];
+    bends = [[0, x, stops[0].top], [far, x, bottom]]; // pixels flown, and where that is
     for (const stop of stops.slice(1)) {
       const gap = stop.top - bottom, wide = Math.abs(stop.x - x), right = stop.x > x, sign = right ? 1 : -1;
       const middle = bottom + gap / 2, r = Math.min(26, gap / 2, wide / 2);
       d += `V${middle - r}a${r} ${r} 0 0 ${right ? 0 : 1} ${sign * r} ${r}H${stop.x - sign * r}a${r} ${r} 0 0 ${right ? 1 : 0} ${sign * r} ${r}V${stop.bottom}`;
-      const down = gap / 2 - r, across = Math.PI * r + wide - 2 * r;
+      const down = gap / 2 - r, across = Math.PI * r + wide - 2 * r, turn = Math.PI * r / 2;
+      for (let i = 0; i <= 10; i++) { const a = Math.PI / 20 * i; bends.push([far + down + turn * i / 10, x + sign * r * (1 - Math.cos(a)), middle - r + r * Math.sin(a)]); }
+      for (let i = 0; i <= 10; i++) { const a = Math.PI / 20 * i; bends.push([far + down + across - turn * (1 - i / 10), stop.x - sign * r * (1 - Math.sin(a)), middle + r * (1 - Math.cos(a))]); }
       // the way across takes some of the scroll, so the drone does not jump from side to side
       knots.push([middle - gap * 0.3, far += down], [middle + gap * 0.3, far += across], [stop.top, far += down], [stop.bottom + 0.1, far += stop.bottom - stop.top]);
+      bends.push([far, stop.x, stop.bottom]);
       ({ x, bottom } = stop);
     }
-    ahead.setAttribute('d', d); walked.setAttribute('d', d);
-    length = walked.getTotalLength();
-    walked.style.strokeDasharray = length;
+    ahead.setAttribute('d', d);
+    length = far;
     walk();
   };
   const walk = () => {
@@ -480,9 +479,9 @@
     const end = root.scrollHeight - innerHeight, share = end > 0 ? Math.min(1, scrollY / end) : 1;
     // the mark is reached a little before the page ends, wherever it stands on the screen
     const y = still ? Infinity : scrollY - main.offsetTop + innerHeight * (0.62 + 0.3 * share);
-    const at = y <= knots[0][0] ? 0 : Math.min(length, mix(knots, y)[1]), p = walked.getPointAtLength(at);
-    walked.style.strokeDashoffset = length - at;
-    flyer.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${main.clientWidth < 860 ? 0.72 : 1})`);
+    const at = y <= knots[0][0] ? 0 : Math.min(length, mix(knots, y)[1]), [, left, top] = mix(bends, at);
+    walked.setAttribute('d', upTo(bends, at));
+    flyer.setAttribute('transform', `translate(${left} ${top}) scale(${main.clientWidth < 860 ? 0.72 : 1})`);
   };
   let asleep = true;
   addEventListener('scroll', () => { if (asleep) { asleep = false; requestAnimationFrame(() => { asleep = true; walk(); }); } }, { passive: true });

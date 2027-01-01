@@ -66,7 +66,7 @@ img { display: block; max-width: 100%; height: auto; }
 .quad { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 .quad .eye { fill: currentColor; stroke: none; }
 .trail { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.trail path { fill: none; stroke-linecap: round; }
+.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ahead { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 0.1 9; opacity: 0.55; }
 .walked { stroke: var(--accent); stroke-width: 2.5; }
 .trail .halo { fill: var(--paper); }
@@ -434,6 +434,6 @@ html:not(.js) .needs-js { display: none; }
   <span data-t="foot">Lavet af <a href="/">Yasir Lokman Teksen</a>.</span>
   <nav><a href="https://github.com/Teksen42/seekwing">GitHub</a><a href="/">teksen42.github.io</a></nav>
 </footer>
-<script src="side.js?v=1" defer></script>
+<script src="side.js?v=2" defer></script>
 </body>
 </html>
