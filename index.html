@@ -61,7 +61,7 @@
         "@type": "EducationalOrganization",
         "name": "Københavns Åbne Gymnasium"
       },
-      "knowsAbout": ["C#", ".NET", "Java", "Spring Boot", "TypeScript", "React", "SQL", "Azure", "Software testing", "IT support"],
+      "knowsAbout": ["C#", ".NET", "Java", "Spring Boot", "TypeScript", "React", "Python", "C++", "Computer vision", "SQL", "Azure", "Software testing", "IT support"],
       "knowsLanguage": ["da", "tr", "en"],
       "sameAs": [
         "https://github.com/Teksen42",
@@ -315,7 +315,7 @@
     <div class="skillmap">
       <article class="sk">
         <h3 data-i18n="sk1">Apps and web</h3>
-        <ul class="chips"><li>C#</li><li>.NET</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>React Native</li><li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>Python</li><li>C</li><li>HTML</li><li>CSS</li></ul>
+        <ul class="chips"><li>C#</li><li>.NET</li><li>TypeScript</li><li>JavaScript</li><li>React</li><li>React Native</li><li>Node.js</li><li>Express</li><li>Java</li><li>Spring Boot</li><li>Python</li><li>C++</li><li>C</li><li>HTML</li><li>CSS</li></ul>
       </article>
       <article class="sk">
         <h3 data-i18n="sk2">Data and databases</h3>
@@ -330,8 +330,8 @@
         <ul class="chips"><li data-i18n="s4_1">Automated tests</li><li>JUnit</li><li data-i18n="s4_2">Usability testing</li><li data-i18n="s4_3">User interviews</li><li data-i18n="s4_4">Figma prototypes</li><li data-i18n="s4_5">User centred design</li></ul>
       </article>
       <article class="sk">
-        <h3 data-i18n="sk6">AI and automation</h3>
-        <ul class="chips"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Gemini</li><li>Microsoft Copilot</li><li>Microsoft 365 Copilot</li><li>GitHub Copilot</li><li>Power Automate</li></ul>
+        <h3 data-i18n="sk6">AI, automation and simulation</h3>
+        <ul class="chips"><li>PyTorch</li><li>OpenCV</li><li data-i18n="sk6_det">Object detection</li><li data-i18n="sk6_train">Training models</li><li>PX4</li><li>Gazebo</li><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Gemini</li><li>Microsoft Copilot</li><li>Microsoft 365 Copilot</li><li>GitHub Copilot</li><li>Power Automate</li></ul>
       </article>
       <article class="sk">
         <h3 data-i18n="sk5">IT support</h3>
@@ -637,7 +637,7 @@
   <div class="sheet-bar">
     <button class="sheet-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="sheet-body"><div class="container sheet-intro"><div class="si-text"><h2 class="sheet-name" id="sheet-seekwing-h">Seekwing</h2><p class="kind" data-i18n="k_sw">Drone in a simulator, own project</p><p class="proj-lede" data-i18n="sw_lede">The drone flies over a simulated forest with an ordinary camera and looks for a missing person. It goes back to what it has found, looks again from lower down, reports the position and lands.</p><ul class="stack"><li>Python</li><li>C++20</li><li>PyTorch</li><li>PX4</li><li>Gazebo</li><li>TypeScript</li><li>React</li></ul><p class="links"><a class="ext" href="seekwing/" target="_blank">teksen42.github.io/seekwing</a><a class="ext" href="https://github.com/Teksen42/seekwing" target="_blank" rel="noopener">GitHub</a></p></div><div class="si-media"><figure class="case-wide">
+  <div class="sheet-body"><div class="container sheet-intro"><div class="si-text"><h2 class="sheet-name" id="sheet-seekwing-h">Seekwing</h2><p class="kind" data-i18n="k_sw">Drone in a simulator, own project</p><p class="proj-lede" data-i18n="sw_lede">The drone flies over a simulated forest with an ordinary camera and looks for a missing person. It goes back to what it has found, looks again from lower down, reports the position and lands.</p><ul class="stack"><li>Python</li><li>C++20</li><li>PyTorch</li><li>OpenCV</li><li>PX4</li><li>Gazebo</li><li>TypeScript</li><li>React</li></ul><p class="links"><a class="ext" href="seekwing/" target="_blank">teksen42.github.io/seekwing</a><a class="ext" href="https://github.com/Teksen42/seekwing" target="_blank" rel="noopener">GitHub</a></p></div><div class="si-media"><figure class="case-wide">
       <a class="frame crop" href="seekwing/" target="_blank"><img src="assets/demo/sw-en-site.webp" alt="The Seekwing website, where a whole flight can be played" width="1400" height="825" loading="lazy"></a>
       <figcaption data-i18n="cap_sw1">The Seekwing website, where you can play a whole flight</figcaption>
     </figure></div></div>
@@ -646,7 +646,7 @@
       <div class="feat"><h3 data-i18n="f_d1_h">Flies by itself</h3><p data-i18n="f_d1_p">A C++ program plans the route, flies it and brings the drone home.</p></div>
       <div class="feat"><h3 data-i18n="f_d2_h">Trained to see people</h3><p data-i18n="f_d2_p">I trained a detector on simulated forests and real drone photographs.</p></div>
       <div class="feat"><h3 data-i18n="f_d3_h">Looks twice</h3><p data-i18n="f_d3_p">It flies around each find lower down before it says yes or no.</p></div>
-      <div class="feat"><h3 data-i18n="f_d4_h">Flown 210 times</h3><p data-i18n="f_d4_p">Every flight was over a new simulated forest. The raw results are with the code.</p></div>
+      <div class="feat"><h3 data-i18n="f_d4_h">Found 80 of 81</h3><p data-i18n="f_d4_p">On 76 flights over new simulated forests, with one false alarm. It landed every time.</p></div>
     </div>
     <div class="sf-shots">
       <figure><img src="seekwing/billeder/lag-1.webp" alt="Seekwing: one picture of the place, with leaves over the person" width="640" height="480" loading="lazy"><figcaption data-i18n="cap_sw2">One picture of the place. The leaves are in the way</figcaption></figure>
@@ -671,7 +671,7 @@
 
 <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
 
-<script src="main.js?v=k73" defer></script>
+<script src="main.js?v=k74" defer></script>
 <script src="demos.js?v=s4" defer></script>
 <script src="glass.js?v=k64" defer></script>
 </body>
